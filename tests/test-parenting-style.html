@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тест «Стиль воспитания» | Тихая поддержка</title>
+    <link rel="stylesheet" href="../style.css">
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+</head>
+<body>
+    <custom-navbar></custom-navbar>
+    <div class="nav-spacer"></div>
+
+    <main class="container">
+        <section class="hero">
+            <h1>Тест «Стиль воспитания»</h1>
+            <p>Для родителей детей 3–14 лет</p>
+        </section>
+
+        <section class="card test-container">
+            <div class="author-signature">
+                <p>Тест подготовлен на основе скринингового варианта методики PSDQ (Parenting Style Questionnaire)</p>
+            </div>
+
+            <div class="test-intro">
+                <h2>Инструкция</h2>
+                <p>Оцените, как часто вы поступаете подобным образом по отношению к вашему ребенку. Используйте шкалу от 1 до 5:</p>
+                <ul style="padding-left: 1.5rem;">
+                    <li>1 — Никогда</li>
+                    <li>2 — Редко</li>
+                    <li>3 — Иногда</li>
+                    <li>4 — Часто</li>
+                    <li>5 — Всегда</li>
+                </ul>
+            </div>
+
+            <form id="parentingStyleTestForm" class="test-form">
+                <div class="question">
+                    <h4>1. Я учитываю желания и мнение ребенка, прежде чем попросить его что-то сделать.</h4>
+                    <div class="options">
+                        <label><input type="radio" name="q1" value="1" required> Никогда</label>
+                        <label><input type="radio" name="q1" value="2"> Редко</label>
+                        <label><input type="radio" name="q1" value="3"> Иногда</label>
+                        <label><input type="radio" name="q1" value="4"> Часто</label>
+                        <label><input type="radio" name="q1" value="5"> Всегда</label>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <h4>2. Я объясняю ребенку причины, по которым существуют те или иные правила.</h4>
+                    <div class="options">
+                        <label><input type="radio" name="q2" value="1" required> Никогда</label>
+                        <label><input type="radio" name="q2" value="2"> Редко</label>
+                        <label><input type="radio" name="q2" value="3"> Иногда</label>
+                        <label><input type="radio" name="q2" value="4"> Часто</label>
+                        <label><input type="radio" name="q2" value="5"> Всегда</label>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <h4>3. Я хвалю ребенка, когда он ведет себя хорошо.</h4>
+                    <div class="options">
+                        <label><input type="radio" name="q3" value="1" required> Никогда</label>
+                        <label><input type="radio" name="q3" value="2"> Редко</label>
+                        <label><input type="radio" name="q3" value="3"> Иногда</label>
+                        <label><input type="radio" name="q3" value="4"> Часто</label>
+                        <label><input type="radio" name="q3" value="5"> Всегда</label>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <h4>4. Я проявляю терпение и понимание, когда ребенок расстроен или плачет.</h4>
+                    <div class="options">
+                        <label><input type="radio" name="q4" value="1" required> Никогда</label>
+                        <label><input type="radio" name="q4" value="2"> Редко</label>
+                        <label><input type="radio" name="q4" value="3"> Иногда</label>
+                        <label><input type="radio" name="q4" value="4"> Часто</label>
+                        <label><input type="radio" name="q4" value="5"> Всегда</label>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <h4>5. Я стараюсь сделать общение с ребенком теплым и доверительным.</h4>
+                    <div class="options">
+                        <label><input type="radio" name="q5" value="1" required> Никогда</label>
+                        <label><input type="radio" name="q5" value="2"> Редко</label>
+                        <label><input type="radio" name="q5" value="3"> Иногда</label>
+                        <label><input type="radio" name="q5" value="4"> Часто</label>
+                        <label><input type="radio" name="q5" value="5"> Всегда</label>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <h4>6. Я наказываю ребенка, лишая его привилегий (игрушек, прогулок, гаджетов), без долгих объяснений.</h4>
+                    <div class="options">
+                        <label><input type="radio" name="q6" value="1" required> Никогда</label>
+                        <label><input type="radio" name="q6" value="2"> Редко</label>
+                        <label><input type="radio" name="q6" value="3"> Иногда</label>
+                        <label><input type="radio" name="q6" value="4"> Часто</label>
+                        <label><input type="radio" name="q6" value="5"> Всегда</label>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <h4>7. Я повышаю голос или кричу, когда ребенок меня не слушается.</h4>
+                    <div class="options">
+                        <label><input type="radio" name="q7" value="1" required> Никогда</label>
+                        <label><input type="radio" name="q7" value="2"> Редко</label>
+                        <label><input type="radio" name="q7" value="3"> Иногда</label>
+                        <label><input type="radio" name="q7" value="4"> Часто</label>
+                        <label><input type="radio" name="q7" value="5"> Всегда</label>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <h4>8. Я использую физическую силу (шлепок, подзатыльник), когда ребенок плохо себя ведет.</h4>
+                    <div class="options">
+                        <label><input type="radio" name="q8" value="1" required> Никогда</label>
+                        <label><input type="radio" name="q8" value="2"> Редко</label>
+                        <label><input type="radio" name="q8" value="3"> Иногда</label>
+                        <label><input type="radio" name="q8" value="4"> Часто</label>
+                        <label><input type="radio" name="q8" value="5"> Всегда</label>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <h4>9. Я требую беспрекословного подчинения, потому что «я так сказал(а)».</h4>
+                    <div class="options">
+                        <label><input type="radio" name="q9" value="1" required> Никогда</label>
+                        <label><input type="radio" name="q9" value="2"> Редко</label>
+                        <label><input type="radio" name="q9" value="3"> Иногда</label>
+                        <label><input type="radio" name="q9" value="4"> Часто</label>
+                        <label><input type="radio" name="q9" value="5"> Всегда</label>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <h4>10. Я ругаю или критикую ребенка, чтобы заставить его исправиться.</h4>
+                    <div class="options">
+                        <label><input type="radio" name="q10" value="1" required> Никогда</label>
+                        <label><input type="radio" name="q10" value="2"> Редко</label>
+                        <label><input type="radio" name="q10" value="3"> Иногда</label>
+                        <label><input type="radio" name="q10" value="4"> Часто</label>
+                        <label><input type="radio" name="q10" value="5"> Всегда</label>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <h4>11. Мне трудно установить четкие правила поведения для ребенка.</h4>
+                    <div class="options">
+                        <label><input type="radio" name="q11" value="1" required> Никогда</label>
+                        <label><input type="radio" name="q11" value="2"> Редко</label>
+                        <label><input type="radio" name="q11" value="3"> Иногда</label>
+                        <label><input type="radio" name="q11" value="4"> Часто</label>
+                        <label><input type="radio" name="q11" value="5"> Всегда</label>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <h4>12. Я уступаю ребенку, если он начинает капризничать или устраивать скандал.</h4>
+                    <div class="options">
+                        <label><input type="radio" name="q12" value="1" required> Никогда</label>
+                        <label><input type="radio" name="q12" value="2"> Редко</label>
+                        <label><input type="radio" name="q12" value="3"> Иногда</label>
+                        <label><input type="radio" name="q12" value="4"> Часто</label>
+                        <label><input type="radio" name="q12" value="5"> Всегда</label>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <h4>13. Я позволяю ребенку делать то, что он хочет, чтобы избежать конфликта.</h4>
+                    <div class="options">
+                        <label><input type="radio" name="q13" value="1" required> Никогда</label>
+                        <label><input type="radio" name="q13" value="2"> Редко</label>
+                        <label><input type="radio" name="q13" value="3"> Иногда</label>
+                        <label><input type="radio" name="q13" value="4"> Часто</label>
+                        <label><input type="radio" name="q13" value="5"> Всегда</label>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <h4>14. Я непоследователен(на) в наказаниях: сегодня могу поругать за одно, а завтра — нет.</h4>
+                    <div class="options">
+                        <label><input type="radio" name="q14" value="1" required> Никогда</label>
+                        <label><input type="radio" name="q14" value="2"> Редко</label>
+                        <label><input type="radio" name="q14" value="3"> Иногда</label>
+                        <label><input type="radio" name="q14" value="4"> Часто</label>
+                        <label><input type="radio" name="q14" value="5"> Всегда</label>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <h4>15. Я чувствую, что не всегда справляюсь с контролем поведения ребенка.</h4>
+                    <div class="options">
+                        <label><input type="radio" name="q15" value="1" required> Никогда</label>
+                        <label><input type="radio" name="q15" value="2"> Редко</label>
+                        <label><input type="radio" name="q15" value="3"> Иногда</label>
+                        <label><input type="radio" name="q15" value="4"> Часто</label>
+                        <label><input type="radio" name="q15" value="5"> Всегда</label>
+                    </div>
+                </div>
+
+                <button type="submit" class="button">Получить результаты</button>
+            </form>
+
+            <div id="testResults" class="test-results" style="display: none;">
+                <h2>Ваши результаты</h2>
+                <div id="resultText"></div>
+                <div id="saveStatus" style="margin-top: 1rem; padding: 0.5rem; border-radius: 5px; display: none;"></div>
+                <div class="disclaimer">
+                    <h3>Важная информация</h3>
+                    <p>Данный тест является скрининговым инструментом на основе PSDQ и не является клинической диагностикой. PSDQ демонстрирует хорошую внутреннюю согласованность (альфа Кронбаха для авторитетного стиля часто &gt;0.80, для авторитарного ~0.70–0.80).</p>
+                    <p>Вопросы сформулированы от первого лица («Я…»), без привязки к полу родителя, поэтому тест подходит и мужчинам, и женщинам.</p>
+                    <p>Оригинальный PSDQ чаще используется для детей от 4 лет. Для трехлеток вопросы могут быть слегка адаптированы, но общая логика сохраняется.</p>
+                </div>
+            </div>
+        </section>
+
+        <p class="signature">
+            Тест подготовлен Кирсановым Алексеем, психологом. Для точной диагностики обратитесь к специалисту.
+        </p>
+    </main>
+
+    <custom-footer></custom-footer>
+
+    <script src="../components/navbar.js"></script>
+    <script src="../components/footer.js"></script>
+    <script>
+      const firebaseConfig = {
+        apiKey: "AIzaSyDdaP1VyoidAjXmFERSKqldbSMsFIEXxSk",
+        authDomain: "minde-31a83.firebaseapp.com",
+        projectId: "minde-31a83",
+        storageBucket: "minde-31a83.appspot.com",
+        messagingSenderId: "1003108983817",
+        appId: "1:1003108983817:web:494ede688023c73667c4d8"
+      };
+
+      if (!firebase.apps.length) {
+        firebase.initializeApp(firebaseConfig);
+      }
+
+      document.getElementById('parentingStyleTestForm').addEventListener('submit', async function(e) {
+        e.preventDefault();
+
+        // Подсчет баллов по трем шкалам (по 5 вопросов, веса равны — простое суммирование)
+        let sumA = 0; // Авторитетный (демократичный): вопросы 1-5
+        let sumB = 0; // Авторитарный: вопросы 6-10
+        let sumC = 0; // Попустительский: вопросы 11-15
+
+        for (let i = 1; i <= 15; i++) {
+          const selected = document.querySelector(`input[name="q${i}"]:checked`);
+          const value = selected ? parseInt(selected.value) : 0;
+          if (i <= 5) sumA += value;
+          else if (i <= 10) sumB += value;
+          else sumC += value;
+        }
+
+        const scores = { 'Авторитетный': sumA, 'Авторитарный': sumB, 'Попустительский': sumC };
+        const maxScore = Math.max(sumA, sumB, sumC);
+
+        // Определение доминирующего стиля / смешанного
+        const dominantNames = Object.keys(scores).filter(name => scores[name] === maxScore);
+
+        let interpretation = '';
+        let resultText = '';
+
+        const scoresBlock = `<p><strong>Ваши баллы (максимум 25 по каждой шкале):</strong></p>
+                             <ul style="padding-left: 1.5rem;">
+                               <li>Авторитетный стиль: ${sumA}</li>
+                               <li>Авторитарный стиль: ${sumB}</li>
+                               <li>Попустительский стиль: ${sumC}</li>
+                             </ul>`;
+
+        const interpretations = {
+          'Авторитетный': '<p>Вы — «демократичный» родитель. Вы сочетаете теплоту и высокие ожидания. Объясняете правила, прислушиваетесь к ребенку, но сохраняете родительский авторитет. Этот стиль считается наиболее благоприятным для развития самооценки и эмоционального интеллекта ребенка.</p>',
+          'Авторитарный': '<p>Вы — «строгий» родитель. Вы цените дисциплину и послушание, часто используете контроль и наказания. Ребенок может быть послушным, но есть риск снижения инициативности и трудностей с выражением эмоций. Рекомендуется добавить больше объяснений и тепла в общение.</p>',
+          'Попустительский': '<p>Вы — «мягкий» родитель. Вы избегаете конфликтов и ограничений, часто уступаете. Ребенок получает много свободы, но может испытывать трудности с границами и самоконтролем. Рекомендуется ввести более четкие, но доброжелательные правила.</p>'
+        };
+
+        // Проверка на примерно равные баллы по всем шкалам
+        const minScore = Math.min(sumA, sumB, sumC);
+        if (maxScore - minScore <= 2 && dominantNames.length === 1) {
+          interpretation = 'смешанный (равномерный)';
+          resultText = scoresBlock +
+            `<p><strong>Ярко выраженный доминирующий стиль отсутствует</strong></p>
+             <p>У вас нет ярко выраженного доминирующего стиля; вы гибко меняете подход в зависимости от ситуации, что часто является адаптивной стратегией.</p>`;
+        } else if (dominantNames.length > 1) {
+          // Одинаковые максимальные баллы по двум (или трем) шкалам — смешанный стиль
+          interpretation = 'смешанный (' + dominantNames.join(' + ') + ')';
+          resultText = scoresBlock +
+            `<p><strong>Смешанный стиль: ${dominantNames.join(' + ')}</strong></p>
+             <p>Две шкалы набрали одинаковое количество баллов, это может указывать на смешанный стиль воспитания.</p>` +
+            dominantNames.map(name => interpretations[name]).join('');
+        } else {
+          const name = dominantNames[0];
+          interpretation = name.toLowerCase();
+          resultText = scoresBlock +
+            `<p><strong>Доминирующий стиль: ${name} (${maxScore} из 25 баллов)</strong></p>` +
+            interpretations[name];
+        }
+
+        document.getElementById('resultText').innerHTML = resultText;
+        document.getElementById('testResults').style.display = 'block';
+        window.scrollTo({ top: document.getElementById('testResults').offsetTop - 100, behavior: 'smooth' });
+
+        // Сохраняем только если пользователь авторизован (без регистрации тест тоже доступен)
+        const user = firebase.auth().currentUser;
+        if (!user) return;
+
+        const testName = 'ParentingStyle_PSDQ';
+        const testId = `${testName}_${user.uid}`;
+        const db = firebase.firestore();
+
+        const saveStatus = document.getElementById('saveStatus');
+
+        try {
+          await db.collection('testResults').doc(testId).set({
+            testName: 'Тест «Стиль воспитания» (PSDQ)',
+            date: firebase.firestore.FieldValue.serverTimestamp(),
+            score: maxScore,
+            maxScore: 25,
+            scores: { authoritative: sumA, authoritarian: sumB, permissive: sumC },
+            interpretation: interpretation,
+            userId: user.uid
+          }, { merge: true });
+
+          saveStatus.style.display = 'block';
+          saveStatus.style.background = '#e8f5e9';
+          saveStatus.style.color = '#2e7d32';
+          saveStatus.textContent = '✅ Результат сохранен в вашем личном кабинете';
+        } catch (err) {
+          console.error('Не удалось сохранить результат:', err);
+          saveStatus.style.display = 'block';
+          saveStatus.style.background = '#ffebee';
+          saveStatus.style.color = '#c62828';
+          saveStatus.textContent = '⚠️ Не удалось сохранить результат в личный кабинет';
+        }
+      });
+    </script>
+</body>
+</html>
